@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -19,11 +19,11 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
-          target: Win64
+          target: Android64
 
       - name: Upload Geode mod
         uses: actions/upload-artifact@v4
         with:
-          name: Frame-Window-Lab-Windows
+          name: Frame-Window-Lab-Android64
           path: ${{ steps.build.outputs.build-output }}/*.geode
           if-no-files-found: error
