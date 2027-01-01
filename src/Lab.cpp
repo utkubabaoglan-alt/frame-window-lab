@@ -89,11 +89,15 @@ void PlayerExtras::restore(PlayerObject* p) const {
     p->m_padRingRelated = padRingRelated;
     p->m_holdingLeft = holdingLeft;
     p->m_holdingRight = holdingRight;
-    holdingButtons.clear();
-holdingButtons.insert(p->m_holdingButtons.begin(), p->m_holdingButtons.end());
+    p->m_holdingButtons.clear();
+for (auto const& entry : holdingButtons) {
+    p->m_holdingButtons[entry.first] = entry.second;
+}
 
-jumpPadRelated.clear();
-jumpPadRelated.insert(p->m_jumpPadRelated.begin(), p->m_jumpPadRelated.end());
+p->m_jumpPadRelated.clear();
+for (auto const& entry : jumpPadRelated) {
+    p->m_jumpPadRelated[entry.first] = entry.second;
+}
     p->m_touchedRings = touchedRings;
     p->m_ringRelatedSet = ringRelatedSet;
 }
